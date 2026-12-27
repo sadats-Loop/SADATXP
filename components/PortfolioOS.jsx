@@ -40,39 +40,6 @@ function WindowsMark({ small = false }) {
   return <span className={`windows-mark${small ? " windows-mark-small" : ""}`} aria-hidden="true"><i/><i/><i/><i/></span>;
 }
 
-function playWelcomeChime() {
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    const context = new AudioContextClass();
-    const master = context.createGain();
-    master.gain.value = 0.075;
-    master.connect(context.destination);
-    const notes = [
-      { frequency: 523.25, start: 0.02, duration: 0.22 },
-      { frequency: 659.25, start: 0.18, duration: 0.25 },
-      { frequency: 783.99, start: 0.39, duration: 0.34 },
-      { frequency: 1046.5, start: 0.68, duration: 0.46 }
-    ];
-    notes.forEach(({ frequency, start, duration }) => {
-      const oscillator = context.createOscillator();
-      const envelope = context.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
-      envelope.gain.setValueAtTime(0.0001, context.currentTime + start);
-      envelope.gain.exponentialRampToValueAtTime(0.42, context.currentTime + start + 0.035);
-      envelope.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + start + duration);
-      oscillator.connect(envelope);
-      envelope.connect(master);
-      oscillator.start(context.currentTime + start);
-      oscillator.stop(context.currentTime + start + duration + 0.03);
-    });
-    window.setTimeout(() => context.close().catch(() => {}), 1800);
-  } catch {
-    // Audio is decorative. The portfolio remains fully usable if the browser blocks it.
-  }
-}
-
 function useDhakaClock() {
   const [time, setTime] = useState("");
   const [date, setDate] = useState("");
@@ -483,6 +450,7 @@ export default function PortfolioOS() {
   const [isOnline, setIsOnline] = useState(true);
   const workspaceRef = useRef(null);
   const restoreWindowsRef = useRef([]);
+  const startupAudioRef = useRef(null);
   const { time, date } = useDhakaClock();
 
   useEffect(() => {
@@ -503,6 +471,19 @@ export default function PortfolioOS() {
     }
 
     setScreen(hasSeenBoot ? "login" : "boot");
+  }, []);
+
+  useEffect(() => {
+    const audio = new Audio("/assets/sounds/windows-xp-startup.mp3");
+    audio.preload = "auto";
+    audio.volume = 0.65;
+    startupAudioRef.current = audio;
+
+    return () => {
+      audio.pause();
+      audio.currentTime = 0;
+      startupAudioRef.current = null;
+    };
   }, []);
 
   useEffect(() => {
@@ -541,7 +522,29 @@ export default function PortfolioOS() {
 
   const login = () => {
     setScreen("welcome");
-    if (soundEnabled) playWelcomeChime();
+
+    const audio = startupAudioRef.current;
+    if (!soundEnabled || !audio) return;
+
+    audio.pause();
+    audio.currentTime = 0;
+    audio.play().catch(() => {
+      // Audio may be blocked by browser settings.
+      // The portfolio remains fully functional.
+    });
+  };
+
+  const toggleSound = () => {
+    setSoundEnabled((current) => {
+      const next = !current;
+
+      if (!next && startupAudioRef.current) {
+        startupAudioRef.current.pause();
+        startupAudioRef.current.currentTime = 0;
+      }
+
+      return next;
+    });
   };
 
   const openApp = useCallback((id) => {
@@ -725,7 +728,7 @@ export default function PortfolioOS() {
         <div className="taskbar-apps">{windows.map((item) => { const app = applications.find((entry) => entry.id === item.id); return <button type="button" key={item.id} className={`taskbar-app${item.active && !item.minimized ? " taskbar-app-active" : ""}${item.minimized ? " taskbar-app-minimized" : ""}`} onClick={() => taskbarClick(item)} title={app.label}><AppIcon id={item.id} size={15}/><span>{app.short}</span></button>; })}</div>
         <div className="system-tray">
           <button type="button" className="tray-tool" title="Network status" aria-label="Network status" onClick={() => setTrayPanel((value) => value === "network" ? null : "network")}><Wifi size={14}/></button>
-          <button type="button" className="tray-tool" title={soundEnabled ? "Mute sounds" : "Enable sounds"} aria-label={soundEnabled ? "Mute sounds" : "Enable sounds"} onClick={() => setSoundEnabled((value) => !value)}>{soundEnabled ? <Volume2 size={14}/> : <VolumeX size={14}/>}</button>
+          <button type="button" className="tray-tool" title={soundEnabled ? "Mute sounds" : "Enable sounds"} aria-label={soundEnabled ? "Mute sounds" : "Enable sounds"} onClick={toggleSound}>{soundEnabled ? <Volume2 size={14}/> : <VolumeX size={14}/>}</button>
           <button type="button" className="tray-tool tray-info-tool" title="Workspace information" aria-label="Workspace information" onClick={() => setTrayPanel((value) => value === "info" ? null : "info")}><Info size={14}/></button>
           <button type="button" className="tray-tool tray-show-desktop" title="Show desktop" aria-label="Show desktop" onClick={toggleShowDesktop}><Monitor size={14}/></button>
           <div className="tray-time"><b>{time || "--:--"}</b><small>{date || "BD"}</small></div>
