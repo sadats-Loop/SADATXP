@@ -1,0 +1,35 @@
+SADAT XP PORTFOLIO — VERSION 1.2.3
+=================================
+
+First-visit boot persistence
+----------------------------
+- Added a hydration-safe startup check using localStorage.
+- First visit in a browser profile shows the animated boot screen.
+- Subsequent visits bypass boot and open directly at the login screen.
+- The persistent key is `sadat-xp-boot-seen-v1`.
+- Explicit Restart still replays the boot sequence.
+- Clearing site data resets the first-visit behavior.
+- If browser storage is blocked, the app falls back to showing the boot screen.
+- A ref guard prevents React Strict Mode effect replay from misclassifying the first visit.
+
+Performance adjustments
+-----------------------
+- Reduced the first-visit boot duration from 5.2 seconds to 3 seconds.
+- Replaced the loader's `left` keyframe animation with `transform: translate3d(...)`
+  to avoid repeatedly triggering layout during the moving-segment animation.
+- The boot animation component is not mounted on returning visits.
+- No service worker, background timer, or extra network request was added.
+
+Testing guidance
+----------------
+To test the first visit again in the same browser, run in DevTools Console:
+localStorage.removeItem("sadat-xp-boot-seen-v1"); location.reload();
+
+To verify a returning visit, reload after the first-visit flag has been stored;
+the page should show the login screen without the startup animation.
+
+Build/runtime status
+--------------------
+Static source and archive checks are performed during packaging. A full Next.js
+production build must be run after npm dependencies are installed on the target
+machine. Browser storage behavior should be tested in the user's target browser.

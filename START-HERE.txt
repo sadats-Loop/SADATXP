@@ -1,0 +1,45 @@
+SADAT XP — START HERE
+
+1. Extract the ZIP archive to a normal folder (for example, C:\Projects\sadat-xp-portfolio).
+2. Install Node.js 20.9 or newer from https://nodejs.org/ if it is not already installed.
+3. Stop any older Sadat XP server (press Ctrl+C in its terminal).
+4. Double-click start.bat. It checks that port 3000 is free and clears the previous Next.js build cache before starting.
+5. On the first run, the script installs dependencies. Later runs start the project directly.
+6. Open http://localhost:3000 in your browser.
+
+To test the same website on a phone/tablet connected to the same Wi-Fi:
+- Keep the development server running.
+- Find your PC's local IPv4 address (run `ipconfig` in Command Prompt).
+- On the phone, open http://YOUR-PC-IP:3000 (example: http://192.168.1.10:3000).
+- Allow Node.js through Windows Defender Firewall on a Private network if Windows asks.
+
+The experience starts with a dark Sadat XP boot screen. Three blue loading blocks travel continuously across the progress track for about 5.2 seconds, then the login screen appears. The loader continues to move even when the device has reduced-motion enabled. Click the Sadat Shafin account once to see the blue welcome screen and hear the original synthesized welcome chime, followed by the desktop. The sound can be muted from the system tray.
+
+To make a production build:
+  npm run build
+  npm start
+
+Edit personal information and project content in data/portfolio.js. Add your photo as public/assets/profile.jpg and set profile.photo to "/assets/profile.jpg". Add your real CV PDF under public/documents/ and update profile.resume.
+
+The wallpaper is an original SVG at public/assets/sadat-xp-wallpaper.svg. Replace it with your own appropriately licensed artwork if desired.
+
+CONTACT
+-------
+Contact email: helloworld.sadat@gmail.com
+The Contact Me application opens a new email through mailto:.
+
+SOCIAL DEMO LINKS
+-----------------
+The Start menu and Contact Me app include demo destinations for GitHub, Instagram, Facebook and LinkedIn. Replace the corresponding values in data/portfolio.js with your own profile URLs before publishing.
+
+
+FIRST-VISIT STARTUP
+-------------------
+The animated boot screen appears only once per browser profile. A small localStorage
+flag remembers that the visitor has seen it. Later visits open directly at login.
+The startup takes about 3 seconds on the first visit. Choosing Restart from the
+portfolio still replays the boot animation. Clearing this website's browser data
+will make the startup appear again.
+
+To replay while testing, open the browser developer console and run:
+localStorage.removeItem("sadat-xp-boot-seen-v1"); location.reload();
