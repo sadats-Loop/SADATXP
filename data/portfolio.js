@@ -11,7 +11,7 @@ export const profile = {
   tagline: "Building software. Engineering systems. Delivering useful solutions.",
   introduction:
     "I'm a full-stack developer interested in practical software, product thinking, and the systems that help people and businesses get value from technology. I enjoy moving between understanding a problem, shaping a solution, building across the stack, and improving the result.",
-  photo: "", // Add a path such as "/assets/profile.jpg" when your photo is ready.
+  photo: "/assets/avatar.jpeg", // Place avatar.jpeg in public/assets/.
   email: "helloworld.sadat@gmail.com", // Public contact address; opens the visitor's email app.
   github: "https://github.com/sadats-Loop", // DEMO destination: replace with your profile URL before publishing.
   instagram: "https://www.instagram.com/_iamsadatshafin_", // DEMO destination: replace with your profile URL before publishing.
