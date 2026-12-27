@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Sadat Shafin — Sadat XP Developer Workspace",
+  title: "Sadat Shafin",
   description: "An XP-inspired interactive engineering portfolio combining Core Engineering, GTM Engineering, and a Forward Deployed Engineering mindset.",
   applicationName: "Sadat XP",
   openGraph: {
