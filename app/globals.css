@@ -1037,3 +1037,250 @@ body { overscroll-behavior: none; }
   from { transform: translate3d(-54px, 0, 0); }
   to { transform: translate3d(172px, 0, 0); }
 }
+
+
+
+/* --------------------------------------------------------------------------
+   About Me — classic Windows XP WebView task pane
+   Scoped to the About Me application interior only.
+   -------------------------------------------------------------------------- */
+.about-webview {
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+  min-height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #e8edf5;
+  color: #26384e;
+}
+.about-task-sidebar {
+  min-width: 0;
+  padding: 13px 11px 10px;
+  border-right: 1px solid #aebdd0;
+  background: linear-gradient(180deg, #f7f9fc 0%, #e8eef6 100%);
+  font-family: Tahoma, Arial, sans-serif;
+}
+.about-sidebar-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px 5px 12px;
+  color: #1d3d68;
+  font-size: 14px;
+  font-weight: 700;
+}
+.about-sidebar-caption small {
+  color: #72849b;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .11em;
+}
+.about-task-section {
+  overflow: hidden;
+  margin-bottom: 10px;
+  border: 1px solid #a8bdd8;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(29, 58, 92, .08);
+}
+.about-task-heading {
+  width: 100%;
+  min-height: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 0;
+  border-bottom: 1px solid #6d91c5;
+  color: #fff;
+  background: linear-gradient(180deg, #8eb7e8 0%, #5b8dce 48%, #3d70b8 100%);
+  text-align: left;
+  font: 700 11px Tahoma, Arial, sans-serif;
+  cursor: pointer;
+}
+.about-task-heading svg { transition: transform .16s ease; }
+.about-task-heading svg.is-collapsed { transform: rotate(-90deg); }
+.about-task-items { padding: 5px 5px 6px; }
+.about-task-link {
+  min-height: 33px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 5px;
+  border-radius: 3px;
+  color: #244d7c;
+  text-decoration: none;
+  transition: background .14s ease, color .14s ease;
+}
+.about-task-link:hover { color: #123e77; background: #e7f1fc; }
+.about-task-icon {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d5e2f1;
+  border-radius: 3px;
+  color: #2866a9;
+  background: linear-gradient(180deg, #fff, #eaf2fb);
+}
+.about-task-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.about-task-copy b { overflow: hidden; color: #24466e; font-size: 10px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.about-task-copy small { overflow: hidden; color: #78899d; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.about-task-external { flex: 0 0 auto; color: #7890aa; }
+.about-task-static { cursor: default; }
+.about-task-static:hover { color: #244d7c; background: transparent; }
+.about-sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 4px 0;
+  color: #73849a;
+  font-size: 8px;
+  line-height: 1.4;
+}
+.about-main-pane {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px;
+  background: linear-gradient(145deg, #527bd8 0%, #416acb 48%, #3458b6 100%);
+  font-family: Tahoma, Arial, sans-serif;
+}
+.about-main-scroll {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px 20px 13px;
+  border: 1px solid rgba(218, 234, 255, .55);
+  background: linear-gradient(160deg, rgba(36, 79, 166, .24), rgba(23, 57, 139, .12));
+  scrollbar-color: #a8c5f1 rgba(23, 57, 139, .28);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.about-main-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(221, 235, 255, .32);
+  color: #fff;
+}
+.about-main-kicker {
+  color: #c7dcff;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.about-main-header h1 {
+  margin: 4px 0 5px;
+  color: #fff;
+  font-size: clamp(23px, 3vw, 30px);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+.about-main-header p {
+  margin: 0;
+  color: #d8e7ff;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.about-main-header p span { padding: 0 3px; color: #a9c8ff; }
+.about-main-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border: 1px solid rgba(225, 239, 255, .35);
+  border-radius: 3px;
+  color: #edf5ff;
+  background: rgba(18, 54, 132, .24);
+  font-size: 8px;
+  white-space: nowrap;
+}
+.about-story-list { display: grid; gap: 10px; padding-top: 14px; }
+.about-story-card {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid rgba(221, 236, 255, .35);
+  border-radius: 4px;
+  background: linear-gradient(135deg, rgba(248, 252, 255, .13), rgba(226, 240, 255, .07));
+  box-shadow: 0 2px 5px rgba(19, 48, 115, .1);
+}
+.about-story-avatar {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(238, 247, 255, .9);
+  border-radius: 4px;
+  color: #fff;
+  background: rgba(15, 48, 119, .34);
+  box-shadow: 0 1px 4px rgba(15, 42, 104, .22);
+}
+.about-story-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.about-story-symbol { color: #e5f1ff; background: linear-gradient(145deg, rgba(171, 207, 255, .3), rgba(22, 64, 150, .36)); }
+.about-story-copy { min-width: 0; }
+.about-story-label {
+  color: #c0d9ff;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+.about-story-copy h2 {
+  margin: 3px 0 5px;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.about-story-copy p {
+  margin: 0;
+  color: #e2edff;
+  font-size: 9px;
+  line-height: 1.65;
+}
+.about-main-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 13px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(221, 235, 255, .28);
+  color: #d2e2ff;
+  font-size: 8px;
+}
+.about-main-footer span:last-child { color: #b7cefa; letter-spacing: .08em; }
+
+@media (max-width: 767px) {
+  .about-webview { grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .about-task-sidebar { padding: 9px 9px 7px; border-right: 0; border-bottom: 1px solid #aebdd0; }
+  .about-sidebar-caption { padding: 1px 3px 8px; font-size: 12px; }
+  .about-task-section { margin-bottom: 7px; }
+  .about-task-heading { min-height: 27px; font-size: 10px; }
+  .about-task-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+  .about-task-link { min-width: 0; min-height: 29px; gap: 5px; padding: 3px; }
+  .about-task-icon { width: 20px; height: 20px; flex-basis: 20px; }
+  .about-task-copy b { font-size: 9px; }
+  .about-task-copy small { font-size: 7px; }
+  .about-task-external { display: none; }
+  .about-sidebar-footer { padding-top: 2px; }
+  .about-main-pane { min-height: 380px; padding: 7px; }
+  .about-main-scroll { padding: 14px 12px 10px; }
+  .about-main-header h1 { font-size: 23px; }
+  .about-main-header p { max-width: 230px; font-size: 8px; }
+  .about-main-badge { padding: 4px 5px; font-size: 7px; }
+  .about-story-list { gap: 8px; padding-top: 10px; }
+  .about-story-card { grid-template-columns: 37px minmax(0, 1fr); gap: 8px; padding: 9px; }
+  .about-story-avatar { width: 37px; height: 37px; }
+  .about-story-copy h2 { font-size: 11px; }
+  .about-story-copy p { font-size: 8px; line-height: 1.6; }
+  .about-main-footer { font-size: 7px; }
+}
