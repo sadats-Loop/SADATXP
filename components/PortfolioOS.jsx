@@ -332,7 +332,7 @@ function ApplicationContent({ id, openApp }) {
                 <div className="about-story-copy">
                   <span className="about-story-label">02 / HOW I THINK</span>
                   <h2>Useful beats complicated.</h2>
-                  <p>{profile.introduction} I care about clear interfaces, dependable foundations, thoughtful trade-offs, and making the whole experience feel coherent—not just getting a feature to work.</p>
+                  <p>I enjoy moving from understanding a problem to shaping a solution, building across the stack, and improving the result. I care about clear interfaces, dependable foundations, thoughtful trade-offs, and making the whole experience feel coherent—not just getting a feature to work.</p>
                 </div>
               </article>
 
