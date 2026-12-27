@@ -13,10 +13,10 @@ export const profile = {
     "I'm a full-stack developer interested in practical software, product thinking, and the systems that help people and businesses get value from technology. I enjoy moving between understanding a problem, shaping a solution, building across the stack, and improving the result.",
   photo: "", // Add a path such as "/assets/profile.jpg" when your photo is ready.
   email: "helloworld.sadat@gmail.com", // Public contact address; opens the visitor's email app.
-  github: "https://github.com/", // DEMO destination: replace with your profile URL before publishing.
-  instagram: "https://www.instagram.com/", // DEMO destination: replace with your profile URL before publishing.
-  facebook: "https://www.facebook.com/", // DEMO destination: replace with your profile URL before publishing.
-  linkedin: "https://www.linkedin.com/", // DEMO destination: replace with your profile URL before publishing.
+  github: "https://github.com/sadats-Loop", // DEMO destination: replace with your profile URL before publishing.
+  instagram: "https://www.instagram.com/_iamsadatshafin_", // DEMO destination: replace with your profile URL before publishing.
+  facebook: "https://www.facebook.com/ahamed.shafin.98", // DEMO destination: replace with your profile URL before publishing.
+  linkedin: "https://www.linkedin.com/in/sadat-shafin/", // DEMO destination: replace with your profile URL before publishing.
   resume: "" // Add a PDF path such as "/documents/sadat-shafin-resume.pdf".
 };
 
