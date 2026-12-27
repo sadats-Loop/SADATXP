@@ -4,7 +4,7 @@ A lightweight Windows XP-inspired portfolio workspace built with Next.js App Rou
 
 ## Experience flow
 
-1. A Windows XP-inspired startup screen appears on every page load. Its three-block blue loading strip visibly travels across the black progress track for about 5.2 seconds, then advances automatically to login. The animation remains visible even when the operating system requests reduced motion because it is essential startup feedback.
+1. On the first visit in a browser profile, a Windows XP-inspired startup screen appears. Its blue loading strip animates for about 3 seconds, then advances automatically to login. The app stores the first-visit flag in localStorage. Returning visits go directly to login. Choosing Restart deliberately replays startup.
 2. The login screen presents the Sadat Shafin user account.
 3. A single click on the Sadat Shafin account opens a short blue welcome screen and plays a locally synthesized, original welcome chime (if sound is enabled). Browser autoplay restrictions are respected because the sound is triggered by the click.
 4. The desktop opens after the welcome screen. The user can explore the desktop, applications, Start menu, taskbar, system tray, and right-click context menu.
@@ -31,12 +31,19 @@ npm install
 npm run dev
 ```
 
-Production build:
+Production static export:
 
 ```bash
 npm run build
-npm start
 ```
+
+Next.js generates the deployable static website in the `out/` directory. To preview that export locally, run:
+
+```bash
+npx serve out
+```
+
+The regular `start.bat` workflow uses the Next.js development server for local editing.
 
 ## Personalization
 
@@ -62,7 +69,32 @@ Edit `data/portfolio.js` to update the name, role, introduction, photo path, ema
 
 ## Startup animation troubleshooting
 
-The boot indicator uses a lightweight CSS marquee animation (no JavaScript animation library or image sequence). Version 1.2.2 fixes the actual freeze: an `!important` declaration on the animated element's `left` property had been overriding the keyframes, pinning the loader in place even though the animation timeline was running. The animated `left` value is now allowed to interpolate, and the final reduced-motion override preserves the short essential startup indicator. The boot phase runs for about 5.2 seconds and includes a Skip startup button. The CSS marquee was checked in Chromium with both normal and reduced-motion preferences; its computed position changed while the animation was running.
+The boot indicator uses a lightweight CSS marquee animation (no JavaScript animation library or image sequence). Version 1.2.2 fixes the actual freeze: an `!important` declaration on the animated element's `left` property had been overriding the keyframes, pinning the loader in place even though the animation timeline was running. The animated `left` value is now allowed to interpolate, and the final reduced-motion override preserves the short essential startup indicator. The first-visit boot phase runs for about 3 seconds and includes a Skip startup button. The CSS marquee was checked in Chromium with both normal and reduced-motion preferences; its computed position changed while the animation was running.
+
+
+## Deploy to Cloudflare Pages
+
+This project is configured for a static Next.js export. It does not currently require server-side rendering, API routes, server actions, a database, or runtime secrets.
+
+1. Push the project to the `main` branch of GitHub.
+2. In Cloudflare, open **Workers & Pages** and choose **Create application**.
+3. Choose **Pages** / **Import an existing Git repository**.
+4. Connect GitHub and select `sadats-Loop/SADATXP`.
+5. Choose the **Next.js (Static HTML Export)** framework preset.
+6. Confirm these build settings:
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Build command | `npx next build` |
+| Build output directory | `out` |
+| Root directory | `/` (repository root) |
+
+Cloudflare builds the site and publishes the contents of `out/` to a `*.pages.dev` address. Future pushes to `main` trigger production deployments automatically.
+
+If a build fails, open the deployment's **Build log** and check the first error. Do not switch to the Next.js Workers/SSR preset for this project unless server-side features are deliberately added later.
+
+Official guide: https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/
 
 ## Notes
 
