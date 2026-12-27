@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ArrowLeft, ArrowUpRight, Check, ChevronDown, ChevronRight, Clock, Code2, Compass, Download, ExternalLink, Facebook, FileText, FolderOpen, Github, Globe2, HardDrive, HelpCircle, Info, Instagram, Layers, Lightbulb, Linkedin, LogOut, Mail, Maximize2, Minus, Monitor, Moon, NotebookPen, Power, RefreshCw, Send, ShieldCheck, Sparkles, Target, Terminal, UserRound, Volume2, VolumeX, Wifi, Workflow, X
+  ArrowLeft, ArrowUpRight, Check, ChevronDown, ChevronRight, Clock, Code2, Compass, Download, ExternalLink, Facebook, FileText, FolderOpen, Github, Globe2, HardDrive, HelpCircle, Info, Instagram, Lightbulb, Linkedin, LogOut, Mail, Maximize2, Minus, Monitor, Moon, NotebookPen, Power, RefreshCw, Send, ShieldCheck, Sparkles, Target, Terminal, UserRound, Volume2, VolumeX, Wifi, Workflow, X
 } from "lucide-react";
 import { applications, fieldNotes, gtmPillars, profile, projects, skillGroups } from "@/data/portfolio";
 
@@ -304,7 +304,7 @@ function ApplicationContent({ id, openApp }) {
           <div className="about-sidebar-footer"><ShieldCheck size={12}/> Built with curiosity in Bangladesh</div>
         </aside>
 
-        <main className="about-main-pane">
+        <section className="about-main-pane" aria-label="About Me content">
           <div className="about-main-scroll">
             <header className="about-main-header">
               <div>
@@ -356,7 +356,7 @@ function ApplicationContent({ id, openApp }) {
             </div>
             <footer className="about-main-footer"><span>Sadat Shafin</span><span>PERSONAL PROFILE · SADAT XP</span></footer>
           </div>
-        </main>
+        </section>
       </div>
     );
   }
