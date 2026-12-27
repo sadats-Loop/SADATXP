@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ArrowLeft, ArrowUpRight, Check, ChevronRight, Clock, Code2, Download, Facebook, FileText, FolderOpen, Github, Globe2, HardDrive, HelpCircle, Info, Instagram, Linkedin, LogOut, Mail, Maximize2, Minus, Monitor, Moon, NotebookPen, Power, RefreshCw, Send, ShieldCheck, Sparkles, Terminal, UserRound, Volume2, VolumeX, Wifi, Workflow, X
+  ArrowLeft, ArrowUpRight, Check, ChevronDown, ChevronRight, Clock, Code2, Compass, Download, ExternalLink, Facebook, FileText, FolderOpen, Github, Globe2, HardDrive, HelpCircle, Info, Instagram, Layers, Lightbulb, Linkedin, LogOut, Mail, Maximize2, Minus, Monitor, Moon, NotebookPen, Power, RefreshCw, Send, ShieldCheck, Sparkles, Target, Terminal, UserRound, Volume2, VolumeX, Wifi, Workflow, X
 } from "lucide-react";
 import { applications, fieldNotes, gtmPillars, profile, projects, skillGroups } from "@/data/portfolio";
 
@@ -191,6 +191,7 @@ function WindowFrame({ item, app, onPatch, onClose, onMinimize, onFocus, compact
 
 function ApplicationContent({ id, openApp }) {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [aboutSections, setAboutSections] = useState({ social: true, skills: true, software: true });
   const [terminalInput, setTerminalInput] = useState("");
   const [terminalHistory, setTerminalHistory] = useState([
     { kind: "system", text: "Sadat Workspace [Version 1.2]" },
@@ -225,31 +226,137 @@ function ApplicationContent({ id, openApp }) {
   };
 
   if (id === "about") {
+    const socialLinks = [
+      { label: "GitHub", detail: "Code & projects", href: profile.github, Icon: Github },
+      { label: "LinkedIn", detail: "Professional network", href: profile.linkedin, Icon: Linkedin },
+      { label: "Instagram", detail: "Updates & snapshots", href: profile.instagram, Icon: Instagram },
+      { label: "Facebook", detail: "Connect socially", href: profile.facebook, Icon: Facebook },
+      { label: "Email", detail: profile.email, href: profile.email ? `mailto:${profile.email}` : "", Icon: Mail }
+    ].filter((link) => link.href);
+
+    const skillItems = [
+      { label: "Problem discovery", Icon: HelpCircle },
+      { label: "Full-stack development", Icon: Code2 },
+      { label: "Product thinking", Icon: Sparkles },
+      { label: "API & realtime systems", Icon: Wifi },
+      { label: "GTM workflow design", Icon: Workflow }
+    ];
+
+    const softwareItems = [
+      { label: "JavaScript", Icon: Code2 },
+      { label: "React & Next.js", Icon: Globe2 },
+      { label: "Tailwind CSS", Icon: Sparkles },
+      { label: "Node.js & REST APIs", Icon: Terminal },
+      { label: "Cloudflare", Icon: Wifi },
+      { label: "Git & GitHub", Icon: Github },
+      { label: "VS Code", Icon: Monitor }
+    ];
+
+    const taskSections = [
+      { id: "social", title: "Social Links", items: socialLinks },
+      { id: "skills", title: "Skills", items: skillItems },
+      { id: "software", title: "Software / Stack", items: softwareItems }
+    ];
+
+    const toggleTaskSection = (sectionId) => {
+      setAboutSections((current) => ({ ...current, [sectionId]: !current[sectionId] }));
+    };
+
     return (
-      <div className="app-page about-page">
-        <div className="about-hero">
-          <div className="profile-placeholder">
-            {profile.photo ? <img src={profile.photo} alt={`${profile.name} profile`} /> : <UserRound size={42} />}
+      <div className="app-page about-page about-webview">
+        <aside className="about-task-sidebar" aria-label="About Me task pane">
+          <div className="about-sidebar-caption">
+            <span>About this page</span>
+            <small>PERSONAL WEB VIEW</small>
           </div>
-          <div className="about-heading">
-            <div className="eyebrow">HELLO, I'M</div>
-            <h1>{profile.name}</h1>
-            <p className="role-line">{profile.title}</p>
-            <p className="location-line"><Globe2 size={14}/>{profile.location}</p>
+          {taskSections.map((section) => (
+            <section className="about-task-section" key={section.id}>
+              <button
+                type="button"
+                className="about-task-heading"
+                onClick={() => toggleTaskSection(section.id)}
+                aria-expanded={Boolean(aboutSections[section.id])}
+              >
+                <span>{section.title}</span>
+                <ChevronDown size={14} className={aboutSections[section.id] ? "" : "is-collapsed"} />
+              </button>
+              {aboutSections[section.id] && (
+                <div className="about-task-items">
+                  {section.items.map((item) => {
+                    const ItemIcon = item.Icon;
+                    return item.href ? (
+                      <a className="about-task-link" href={item.href} target="_blank" rel="noreferrer" key={item.label}>
+                        <span className="about-task-icon"><ItemIcon size={14}/></span>
+                        <span className="about-task-copy"><b>{item.label}</b><small>{item.detail}</small></span>
+                        <ExternalLink size={10} className="about-task-external"/>
+                      </a>
+                    ) : (
+                      <div className="about-task-link about-task-static" key={item.label}>
+                        <span className="about-task-icon"><ItemIcon size={14}/></span>
+                        <span className="about-task-copy"><b>{item.label}</b></span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          ))}
+          <div className="about-sidebar-footer"><ShieldCheck size={12}/> Built with curiosity in Bangladesh</div>
+        </aside>
+
+        <main className="about-main-pane">
+          <div className="about-main-scroll">
+            <header className="about-main-header">
+              <div>
+                <span className="about-main-kicker">WELCOME TO MY SPACE</span>
+                <h1>About Me</h1>
+                <p>{profile.positioning} <span>·</span> {profile.mindset}</p>
+              </div>
+              <span className="about-main-badge"><Globe2 size={12}/> {profile.location}</span>
+            </header>
+
+            <div className="about-story-list">
+              <article className="about-story-card">
+                <div className="about-story-avatar">
+                  {profile.photo ? <img src={profile.photo} alt={profile.name}/> : <UserRound size={25}/>}
+                </div>
+                <div className="about-story-copy">
+                  <span className="about-story-label">01 / INTRODUCTION</span>
+                  <h2>Hi, I'm {profile.name}.</h2>
+                  <p>I'm a {profile.title.toLowerCase()} based in {profile.location}. I work at the intersection of core software engineering and GTM engineering, while developing a forward-deployed mindset: understanding the real environment, working close to the problem, and building solutions that create practical value.</p>
+                </div>
+              </article>
+
+              <article className="about-story-card">
+                <div className="about-story-avatar about-story-symbol"><Lightbulb size={23}/></div>
+                <div className="about-story-copy">
+                  <span className="about-story-label">02 / HOW I THINK</span>
+                  <h2>Useful beats complicated.</h2>
+                  <p>{profile.introduction} I care about clear interfaces, dependable foundations, thoughtful trade-offs, and making the whole experience feel coherent—not just getting a feature to work.</p>
+                </div>
+              </article>
+
+              <article className="about-story-card">
+                <div className="about-story-avatar about-story-symbol"><Target size={23}/></div>
+                <div className="about-story-copy">
+                  <span className="about-story-label">03 / CURRENT DIRECTION</span>
+                  <h2>Engineering across the stack—and beyond it.</h2>
+                  <p>My current direction is to strengthen full-stack engineering while exploring integrations, automation, data, and customer-facing problem solving. I'm building toward a forward-deployed engineering approach that connects technical execution with real user and business needs.</p>
+                </div>
+              </article>
+
+              <article className="about-story-card about-story-closing">
+                <div className="about-story-avatar about-story-symbol"><Compass size={23}/></div>
+                <div className="about-story-copy">
+                  <span className="about-story-label">04 / THE PRINCIPLE</span>
+                  <h2>Stay curious. Ship with purpose.</h2>
+                  <p>I value learning in the open, testing assumptions early, and improving through real feedback. This portfolio is a living workspace for that journey.</p>
+                </div>
+              </article>
+            </div>
+            <footer className="about-main-footer"><span>Sadat Shafin</span><span>PERSONAL PROFILE · SADAT XP</span></footer>
           </div>
-        </div>
-        <div className="identity-strip">
-          <span>{profile.positioning}</span><b>×</b><span>{profile.mindset}</span>
-        </div>
-        <section className="content-section">
-          <h2>Building with purpose</h2>
-          <p>{profile.introduction}</p>
-        </section>
-        <div className="about-columns">
-          <section className="soft-panel"><h3>What I care about</h3><ul><li>Understanding the real problem before choosing a solution.</li><li>Building clear, useful interfaces and dependable systems.</li><li>Connecting product experiences with operational workflows.</li></ul></section>
-          <section className="soft-panel"><h3>My direction</h3><p>Developing the overlap between core software engineering, GTM engineering, and a forward-deployed way of thinking.</p></section>
-        </div>
-        <p className="placeholder-note"><Sparkles size={13}/> Personal profile photo and final introduction can be added later.</p>
+        </main>
       </div>
     );
   }
